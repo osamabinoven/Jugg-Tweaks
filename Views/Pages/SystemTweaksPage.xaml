@@ -1,0 +1,139 @@
+<UserControl x:Class="JuggTweaks.Views.Pages.SystemTweaksPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+
+    <UserControl.Resources>
+        <Storyboard x:Key="FadeIn">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1"
+                             Duration="0:0:0.15" />
+        </Storyboard>
+        <CollectionViewSource x:Key="GroupedTweaks" Source="{Binding Tweaks}">
+            <CollectionViewSource.GroupDescriptions>
+                <PropertyGroupDescription PropertyName="Group" />
+            </CollectionViewSource.GroupDescriptions>
+        </CollectionViewSource>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource ScrollViewerHidden}" Padding="28,20,28,20"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Opacity="0" x:Name="RootPanel">
+             <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="System Tweaks" FontSize="24" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrushTextPrimary}" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Restore Defaults" Style="{StaticResource GhostButton}"
+                        Command="{Binding RestoreDefaultsCommand}" VerticalAlignment="Bottom" Margin="0,0,0,20" />
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding Source={StaticResource GroupedTweaks}}">
+                <ItemsControl.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.HeaderTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="0,16,0,8">
+                                    <TextBlock Text="🛡️" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="🛡️" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Name}" Value="ADVANCED / GAMING">
+                                                        <Setter Property="Text" Value="⚡" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Name}" Value="EXPERIMENTAL">
+                                                        <Setter Property="Text" Value="⚠️" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Name}" FontSize="10" FontWeight="Bold"
+                                               VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource BrushSafeGreen}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Name}" Value="ADVANCED / GAMING">
+                                                        <Setter Property="Foreground" Value="{StaticResource BrushModerateAmber}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Name}" Value="EXPERIMENTAL">
+                                                        <Setter Property="Foreground" Value="{StaticResource BrushAdvancedRed}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GroupStyle.HeaderTemplate>
+                    </GroupStyle>
+                </ItemsControl.GroupStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource TweakRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton Grid.Column="0" Style="{StaticResource ToggleSwitch}"
+                                              IsChecked="{Binding IsApplied, Mode=OneWay}"
+                                              Command="{Binding DataContext.ToggleTweakCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                              CommandParameter="{Binding Id}"
+                                              Margin="0,0,10,0" VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium"
+                                               Foreground="{StaticResource BrushTextPrimary}" />
+                                    <TextBlock Text="{Binding Description}" FontSize="11"
+                                               Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Border Grid.Column="2" VerticalAlignment="Center" CornerRadius="4" Padding="6,2" Height="18" BorderThickness="1" Cursor="Help">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="#22C55E18" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource BrushSafeGreen}" />
+                                            <Setter Property="ToolTip" Value="Safe — Recommended for all users. These tweaks free up system resources and improve responsiveness without breaking functionality. Fully reversible via the toggle." />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Badge}" Value="Moderate">
+                                                    <Setter Property="Background" Value="#F59E0B18" />
+                                                    <Setter Property="BorderBrush" Value="{StaticResource BrushModerateAmber}" />
+                                                    <Setter Property="ToolTip" Value="Advanced / Gaming — These tweaks modify system behavior for better gaming performance but may reduce background functionality. For example, disabling Search Indexing frees disk I/O on HDDs but slows file search. Review and test before applying." />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Badge}" Value="Advanced">
+                                                    <Setter Property="Background" Value="#EF444418" />
+                                                    <Setter Property="BorderBrush" Value="{StaticResource BrushAdvancedRed}" />
+                                                    <Setter Property="ToolTip" Value="Experimental — System-level modifications that can impact stability on certain hardware configurations. Disabling Windows Defender real-time protection improves performance but leaves your system temporarily vulnerable. Only proceed if you understand the trade-offs." />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding Badge}" FontSize="9" FontWeight="SemiBold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource BrushSafeGreen}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Badge}" Value="Moderate">
+                                                        <Setter Property="Foreground" Value="{StaticResource BrushModerateAmber}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Badge}" Value="Advanced">
+                                                        <Setter Property="Foreground" Value="{StaticResource BrushAdvancedRed}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,224 @@
+<UserControl x:Class="JuggTweaks.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+
+    <UserControl.Resources>
+        <Storyboard x:Key="FadeIn">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1"
+                             Duration="0:0:0.25" />
+        </Storyboard>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource ScrollViewerHidden}" Padding="28,20,28,20"
+                  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Opacity="0" x:Name="RootPanel">
+             <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Settings" FontSize="26" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrushTextPrimary}" />
+                </StackPanel>
+            </Grid>
+
+            <Border Style="{StaticResource CardBase}" Margin="0,0,0,16" Padding="0">
+                <StackPanel>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Show Tooltips" FontSize="13" FontWeight="Medium"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="Display helpful tooltips throughout the app"
+                                           FontSize="11" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                           IsChecked="{Binding ShowTooltips, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Confirm Before Applying" FontSize="13" FontWeight="Medium"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="Ask before applying any system tweak"
+                                           FontSize="11" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                           IsChecked="{Binding ConfirmBeforeApply, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Start Minimized" FontSize="13" FontWeight="Medium"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="Launch directly to system tray on startup"
+                                           FontSize="11" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                           IsChecked="{Binding StartMinimized, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Run at Startup" FontSize="13" FontWeight="Medium"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="Auto-start with Windows"
+                                           FontSize="11" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                           IsChecked="{Binding RunAtStartup, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Enable Animations" FontSize="13" FontWeight="Medium"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="Animate page transitions and UI elements"
+                                           FontSize="11" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                           IsChecked="{Binding EnableAnimations, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Always on Top" FontSize="13" FontWeight="Medium"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="Keep Jugg Tweaks window on top of other applications"
+                                           FontSize="11" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                           IsChecked="{Binding AlwaysOnTop, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Animated Stars" FontSize="13" FontWeight="Medium"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="Floating background stars effect"
+                                           FontSize="11" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                                           IsChecked="{Binding StarfieldEnabled, Mode=TwoWay}" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Content="Apply" Style="{StaticResource GhostButton}"
+                                    Command="{Binding ApplyStarsCommand}"
+                                    Padding="12,0" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Star Count" FontSize="12"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                                <TextBlock Text="{Binding StarCount, StringFormat={}Currently: {0} stars}"
+                                           FontSize="10" Foreground="{StaticResource BrushTextSecondary}" Margin="0,1,0,0" />
+                            </StackPanel>
+                            <Slider Grid.Column="1" Minimum="10" Maximum="100"
+                                    Style="{StaticResource DarkSlider}" Width="140"
+                                    Value="{Binding StarCount, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Star Size" FontSize="12"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                            </StackPanel>
+                            <Slider Grid.Column="1" Minimum="0" Maximum="5"
+                                    Style="{StaticResource DarkSlider}" Width="140"
+                                    Value="{Binding StarSizeMult, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource TweakRow}" Margin="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Star Speed" FontSize="12"
+                                           Foreground="{StaticResource BrushTextPrimary}" />
+                            </StackPanel>
+                            <Slider Grid.Column="1" Minimum="0" Maximum="5"
+                                    Style="{StaticResource DarkSlider}" Width="140"
+                                    Value="{Binding StarSpeedMult, Mode=TwoWay}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBase}" Margin="0,0,0,16" Padding="16">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Backup Location" FontSize="11"
+                                       Foreground="{StaticResource BrushTextSecondary}" />
+                            <TextBlock Text="{Binding BackupPath}" FontSize="10"
+                                       Foreground="{StaticResource BrushTextMuted}"
+                                       FontFamily="Consolas" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+                            <Button Content="Open Folder" Style="{StaticResource GhostButton}"
+                                    Command="{Binding OpenBackupFolderCommand}" Margin="0,0,6,0" Padding="14,0" />
+                            <Button Content="Export" Style="{StaticResource GhostButton}"
+                                    Command="{Binding ExportBackupCommand}" Margin="0,0,6,0" Padding="14,0" />
+                            <Button Content="Import" Style="{StaticResource GhostButton}"
+                                    Command="{Binding ImportBackupCommand}" Padding="14,0" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock FontSize="11" Foreground="{StaticResource BrushTextSecondary}"
+                               Text="{Binding TweakCount, StringFormat=Backup contains {0} tweaks}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
